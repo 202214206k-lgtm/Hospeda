@@ -1,0 +1,102 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function ownsUser(userId) { return signedIn() && request.auth.uid == userId; }
+
+    match /users/{userId} {
+      allow create: if ownsUser(userId)
+        && request.resource.data.uid == userId
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.role == 'user'
+        && request.resource.data.suspended == false;
+      allow read: if ownsUser(userId);
+      allow update: if ownsUser(userId)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.suspended == resource.data.suspended
+        && request.resource.data.verified == resource.data.verified;
+      allow delete: if false;
+    }
+
+    match /listings/{listingId} {
+      allow read: if resource.data.visibility == 'active'
+        || (signedIn() && resource.data.hostId == request.auth.uid);
+      allow create: if signedIn() && (
+        (request.resource.data.hostId == request.auth.uid
+          && request.resource.data.hostName is string
+          && request.resource.data.title is string
+          && request.resource.data.city is string
+          && request.resource.data.pricePerNight is number
+          && request.resource.data.pricePerNight >= 20
+          && request.resource.data.pricePerNight <= 20000
+          && request.resource.data.capacity is int
+          && request.resource.data.capacity >= 1
+          && request.resource.data.capacity <= 16
+          && request.resource.data.visibility == 'active')
+        ||
+        (listingId in ['demo-cusco-loft', 'demo-miraflores', 'demo-arequipa', 'demo-paracas', 'demo-mancora', 'demo-valle-sagrado']
+          && request.resource.data.demoSeed == true
+          && request.resource.data.hostId == 'hospeda-demo-host'
+          && request.resource.data.hostName == 'Hospeda Anfitrión'
+          && request.resource.data.visibility == 'active'
+          && request.resource.data.pricePerNight in [220, 185, 260, 320, 390, 285]
+          && request.resource.data.capacity is int
+          && request.resource.data.capacity >= 1
+          && request.resource.data.capacity <= 16)
+      );
+      allow update: if signedIn()
+        && resource.data.hostId == request.auth.uid
+        && request.resource.data.hostId == resource.data.hostId
+        && request.resource.data.hostVerified == resource.data.hostVerified
+        && request.resource.data.hostSuspended == resource.data.hostSuspended
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if signedIn() && resource.data.hostId == request.auth.uid;
+    }
+
+    match /bookings/{bookingId} {
+      allow create: if signedIn() && (
+        (request.resource.data.guestId == request.auth.uid
+          && request.resource.data.hostId != request.auth.uid
+          && request.resource.data.status == 'pending'
+          && request.resource.data.nightsCount >= 1
+          && request.resource.data.nightsCount <= 30
+          && request.resource.data.guestsCount >= 1
+          && exists(/databases/$(database)/documents/listings/$(request.resource.data.listingId))
+          && get(/databases/$(database)/documents/listings/$(request.resource.data.listingId)).data.visibility == 'active'
+          && get(/databases/$(database)/documents/listings/$(request.resource.data.listingId)).data.hostId == request.resource.data.hostId
+          && get(/databases/$(database)/documents/listings/$(request.resource.data.listingId)).data.pricePerNight == request.resource.data.pricePerNight
+          && request.resource.data.guestsCount <= get(/databases/$(database)/documents/listings/$(request.resource.data.listingId)).data.capacity)
+        ||
+        (request.resource.data.guestId == request.auth.uid
+          && request.resource.data.hostId == 'hospeda-demo-host'
+          && request.resource.data.listingId in ['demo-cusco-loft', 'demo-miraflores', 'demo-arequipa', 'demo-paracas', 'demo-mancora', 'demo-valle-sagrado']
+          && request.resource.data.status == 'confirmed'
+          && request.resource.data.pricePerNight in [220, 185, 260, 320, 390, 285]
+          && request.resource.data.nightsCount >= 1
+          && request.resource.data.nightsCount <= 30
+          && request.resource.data.guestsCount >= 1
+          && request.resource.data.guestsCount <= 6)
+      );
+      allow read: if signedIn()
+        && (resource.data.guestId == request.auth.uid || resource.data.hostId == request.auth.uid);
+      allow update: if signedIn() && (
+        (resource.data.hostId == request.auth.uid
+          && resource.data.status == 'pending'
+          && request.resource.data.status in ['confirmed', 'rejected']
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'resolvedAt']))
+        ||
+        (resource.data.guestId == request.auth.uid
+          && resource.data.status == 'pending'
+          && request.resource.data.status == 'cancelled'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'cancelledAt']))
+      );
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
