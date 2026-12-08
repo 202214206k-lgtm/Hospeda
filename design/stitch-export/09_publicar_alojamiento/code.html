@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publicar (Paso 1 de 4) — Hospeda</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'coral': '#E85D4A',
+        'verde-azulado': '#2A9D8F',
+        'success': '#238479',
+        'warning': '#B36205',
+        'error': '#BA1A1A',
+        'light-primary': '#C9402E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFEDEA',
+        'light-on-primary-container': '#680100',
+        'light-secondary': '#1B7A6E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0F5F2',
+        'light-on-secondary-container': '#003731',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1F2933',
+        'light-surface-container-low': '#F8F9FA',
+        'light-surface-container': '#F1F3F5',
+        'light-surface-container-high': '#E5E7EB',
+        'light-on-surface-variant': '#4B5563',
+        'light-outline': '#9CA3AF',
+        'light-outline-variant': '#E5E7EB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="w-full max-w-[430px] mx-auto min-h-[884px] bg-light-surface flex flex-col pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Cabecera con botón cerrar y barra de progreso "Paso 1 de 4" -->
+    <header class="sticky top-0 z-20 bg-light-surface px-page-margin pt-lg pb-md flex flex-col gap-md">
+      <div class="flex items-center justify-between gap-md">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Cerrar asistente" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant shadow-sm hover:bg-light-surface-container-low active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+        </button>
+
+        <span class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">
+          Paso 1 de 4
+        </span>
+      </div>
+
+      <!-- Barra de progreso -->
+      <div role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="4" aria-label="Paso 1 de 4" class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+        <div class="w-1/4 h-full rounded-full bg-light-primary"></div>
+      </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="flex-1 px-page-margin pt-xl flex flex-col gap-2xl">
+      <div class="flex flex-col gap-sm">
+        <h1 class="font-display text-display-lg-mobile text-light-on-surface text-balance" data-design-text-token="display-lg-mobile">
+          ¿Qué tipo de espacio ofreces?
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Elige la opción que mejor describa tu alojamiento.
+        </p>
+      </div>
+
+      <!-- Tarjetas seleccionables grandes con ícono -->
+      <section aria-label="Tipos de espacio" class="grid grid-cols-2 gap-md items-stretch">
+        <button type="button" aria-pressed="true" class="space-card h-full min-h-[140px] p-xl rounded-lg border-2 border-light-primary bg-light-primary-container text-left flex flex-col justify-between gap-lg shadow-sm active:scale-[0.99] transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[32px] text-light-on-primary-container" aria-hidden="true">home</span>
+          <span class="font-title text-title-lg text-light-on-primary-container" data-design-text-token="title-lg">Casa</span>
+        </button>
+
+        <button type="button" aria-pressed="false" class="space-card h-full min-h-[140px] p-xl rounded-lg border border-light-outline-variant bg-light-surface text-left flex flex-col justify-between gap-lg shadow-sm hover:bg-light-surface-container-low active:scale-[0.99] transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[32px] text-light-on-surface-variant" aria-hidden="true">apartment</span>
+          <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Departamento</span>
+        </button>
+
+        <button type="button" aria-pressed="false" class="space-card h-full min-h-[140px] p-xl rounded-lg border border-light-outline-variant bg-light-surface text-left flex flex-col justify-between gap-lg shadow-sm hover:bg-light-surface-container-low active:scale-[0.99] transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[32px] text-light-on-surface-variant" aria-hidden="true">bed</span>
+          <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Habitación</span>
+        </button>
+
+        <button type="button" aria-pressed="false" class="space-card h-full min-h-[140px] p-xl rounded-lg border border-light-outline-variant bg-light-surface text-left flex flex-col justify-between gap-lg shadow-sm hover:bg-light-surface-container-low active:scale-[0.99] transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[32px] text-light-on-surface-variant" aria-hidden="true">cabin</span>
+          <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Cabaña</span>
+        </button>
+      </section>
+    </main>
+
+  </div>
+
+  <!-- Barra fija inferior: Atrás + Siguiente -->
+  <footer class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface border-t border-light-outline-variant shadow-md">
+    <div class="w-full max-w-[430px] mx-auto px-page-margin py-md flex items-center justify-between gap-md">
+      <a href="#atras" class="inline-flex items-center min-h-[48px] px-sm font-label text-label-lg text-light-on-surface underline underline-offset-4 hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm" data-design-text-token="label-lg">
+        Atrás
+      </a>
+
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center min-h-[48px] px-2xl py-sm rounded-full bg-light-primary text-light-on-primary shadow-sm hover:opacity-95 active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Siguiente</span>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.space-card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        document.querySelectorAll('.space-card').forEach(function (c) {
+          c.setAttribute('aria-pressed', 'false');
+          c.classList.remove('border-2', 'border-light-primary', 'bg-light-primary-container');
+          c.classList.add('border', 'border-light-outline-variant', 'bg-light-surface');
+          var icon = c.querySelector('.material-symbols-outlined');
+          var label = c.querySelector('[data-design-text-token]');
+          icon.classList.remove('text-light-on-primary-container');
+          icon.classList.add('text-light-on-surface-variant');
+          label.classList.remove('text-light-on-primary-container');
+          label.classList.add('text-light-on-surface');
+        });
+        card.setAttribute('aria-pressed', 'true');
+        card.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface');
+        card.classList.add('border-2', 'border-light-primary', 'bg-light-primary-container');
+        var icon = card.querySelector('.material-symbols-outlined');
+        var label = card.querySelector('[data-design-text-token]');
+        icon.classList.remove('text-light-on-surface-variant');
+        icon.classList.add('text-light-on-primary-container');
+        label.classList.remove('text-light-on-surface');
+        label.classList.add('text-light-on-primary-container');
+      });
+    });
+  </script>
+
+
+
+</body></html>

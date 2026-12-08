@@ -1,0 +1,331 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso — Hospeda</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'coral': '#E85D4A',
+        'verde-azulado': '#2A9D8F',
+        'success': '#238479',
+        'warning': '#B36205',
+        'error': '#BA1A1A',
+        'light-primary': '#C9402E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFEDEA',
+        'light-on-primary-container': '#680100',
+        'light-secondary': '#1B7A6E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0F5F2',
+        'light-on-secondary-container': '#003731',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1F2933',
+        'light-surface-container-low': '#F8F9FA',
+        'light-surface-container': '#F1F3F5',
+        'light-surface-container-high': '#E5E7EB',
+        'light-on-surface-variant': '#4B5563',
+        'light-outline': '#9CA3AF',
+        'light-outline-variant': '#E5E7EB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="w-full max-w-[430px] mx-auto min-h-[884px] bg-light-surface px-page-margin py-section flex flex-col justify-center gap-2xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Logo centrado arriba y frase de bienvenida -->
+    <header class="flex flex-col items-center text-center gap-md">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-lg bg-light-primary text-light-on-primary shadow-md" aria-hidden="true">
+        <span class="material-symbols-outlined text-[30px]" style="font-variation-settings: &#39;FILL&#39; 1;">home_pin</span>
+      </div>
+      <div class="flex flex-col gap-xs">
+        <h1 class="font-display text-display-lg-mobile text-light-on-surface tracking-tight" data-design-text-token="display-lg-mobile">
+          Hospeda
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Encuentra un lugar cálido para cada viaje
+        </p>
+      </div>
+    </header>
+
+    <!-- Pestañas Iniciar sesión / Registrarse -->
+    <div role="tablist" aria-label="Modo de acceso" class="grid grid-cols-2 gap-xs p-xs rounded-full bg-light-surface-container">
+      <button role="tab" aria-selected="true" aria-controls="panel-login" id="tab-login" type="button" class="auth-tab min-h-[44px] px-md rounded-full bg-light-surface text-light-on-surface shadow-sm font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span data-design-text-token="label-lg">Iniciar sesión</span>
+      </button>
+
+      <button role="tab" aria-selected="false" aria-controls="panel-registro" id="tab-registro" type="button" class="auth-tab min-h-[44px] px-md rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span data-design-text-token="label-lg">Registrarse</span>
+      </button>
+    </div>
+
+    <!-- Vista Iniciar sesión (visible por defecto) -->
+    <main id="panel-login" role="tabpanel" aria-labelledby="tab-login" class="auth-panel flex flex-col gap-xl">
+      <form class="flex flex-col gap-lg" onsubmit="return false;">
+        <div class="flex flex-col gap-xs">
+          <label for="login-email" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
+            Correo electrónico
+          </label>
+          <input id="login-email" type="email" autocomplete="email" placeholder="tu@correo.com" class="w-full min-h-[52px] px-lg rounded-md bg-light-surface border border-light-outline-variant font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary">
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-center justify-between gap-sm">
+            <label for="login-password" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
+              Contraseña
+            </label>
+            <a href="#recuperar" class="font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">
+              ¿La olvidaste?
+            </a>
+          </div>
+          <div class="relative flex items-center">
+            <input id="login-password" type="password" autocomplete="current-password" placeholder="Ingresa tu contraseña" class="w-full min-h-[52px] pl-lg pr-12 rounded-md bg-light-surface border border-light-outline-variant font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary">
+            <button type="button" data-toggle-password="login-password" aria-label="Mostrar contraseña" class="toggle-pw-btn absolute right-sm inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center min-h-[52px] px-2xl py-sm mt-xs rounded-full bg-light-primary text-light-on-primary shadow-sm hover:opacity-95 active:scale-[0.99] transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Iniciar sesión</span>
+        </button>
+      </form>
+
+      <!-- Separador "o" -->
+      <div class="flex items-center gap-md" aria-hidden="true">
+        <div class="flex-1 border-t border-light-outline-variant"></div>
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">o</span>
+        <div class="flex-1 border-t border-light-outline-variant"></div>
+      </div>
+
+      <!-- Botón Continuar con Google -->
+      <button type="button" class="w-full inline-flex items-center justify-center gap-md min-h-[52px] px-xl py-sm rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant shadow-sm hover:bg-light-surface-container-low active:scale-[0.99] transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"></path>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"></path>
+          <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"></path>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"></path>
+        </svg>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Continuar con Google</span>
+      </button>
+    </main>
+
+    <!-- Vista Registrarse (oculta por defecto) -->
+    <section id="panel-registro" role="tabpanel" aria-labelledby="tab-registro" class="auth-panel hidden flex flex-col gap-xl">
+      <form class="flex flex-col gap-lg" onsubmit="return false;">
+        <div class="flex flex-col gap-xs">
+          <label for="reg-name" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
+            Nombre completo
+          </label>
+          <input id="reg-name" type="text" autocomplete="name" placeholder="Ej. Sofía Mendoza" class="w-full min-h-[52px] px-lg rounded-md bg-light-surface border border-light-outline-variant font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary">
+        </div>
+
+        <!-- Tarjetas seleccionables de rol -->
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
+            ¿Cómo usarás Hospeda?
+          </span>
+          <div class="grid grid-cols-2 gap-md">
+            <button type="button" aria-pressed="true" class="role-card flex flex-col items-start gap-sm p-lg rounded-lg border-2 border-light-primary bg-light-primary-container text-left transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-[24px] text-light-on-primary-container" aria-hidden="true">luggage</span>
+              <span class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-primary-container" data-design-text-token="title-md">Quiero viajar</span>
+                <span class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Huésped</span>
+              </span>
+            </button>
+
+            <button type="button" aria-pressed="false" class="role-card flex flex-col items-start gap-sm p-lg rounded-lg border border-light-outline-variant bg-light-surface text-left hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-[24px] text-light-on-surface-variant" aria-hidden="true">home_work</span>
+              <span class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Quiero hospedar</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Anfitrión</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="reg-email" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
+            Correo electrónico
+          </label>
+          <input id="reg-email" type="email" autocomplete="email" placeholder="tu@correo.com" class="w-full min-h-[52px] px-lg rounded-md bg-light-surface border border-light-outline-variant font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary">
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="reg-password" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
+            Contraseña
+          </label>
+          <div class="relative flex items-center">
+            <input id="reg-password" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" class="w-full min-h-[52px] pl-lg pr-12 rounded-md bg-light-surface border border-light-outline-variant font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary">
+            <button type="button" data-toggle-password="reg-password" aria-label="Mostrar contraseña" class="toggle-pw-btn absolute right-sm inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center min-h-[52px] px-2xl py-sm mt-xs rounded-full bg-light-primary text-light-on-primary shadow-sm hover:opacity-95 active:scale-[0.99] transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Crear cuenta</span>
+        </button>
+      </form>
+
+      <!-- Separador "o" -->
+      <div class="flex items-center gap-md" aria-hidden="true">
+        <div class="flex-1 border-t border-light-outline-variant"></div>
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">o</span>
+        <div class="flex-1 border-t border-light-outline-variant"></div>
+      </div>
+
+      <!-- Botón Continuar con Google -->
+      <button type="button" class="w-full inline-flex items-center justify-center gap-md min-h-[52px] px-xl py-sm rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant shadow-sm hover:bg-light-surface-container-low active:scale-[0.99] transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"></path>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"></path>
+          <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"></path>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"></path>
+        </svg>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Continuar con Google</span>
+      </button>
+    </section>
+
+  </div>
+
+  <script>
+    document.querySelectorAll('.auth-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        document.querySelectorAll('.auth-tab').forEach(function (t) {
+          t.setAttribute('aria-selected', 'false');
+          t.classList.remove('bg-light-surface', 'text-light-on-surface', 'shadow-sm');
+          t.classList.add('text-light-on-surface-variant');
+        });
+        tab.setAttribute('aria-selected', 'true');
+        tab.classList.remove('text-light-on-surface-variant');
+        tab.classList.add('bg-light-surface', 'text-light-on-surface', 'shadow-sm');
+
+        var targetId = tab.getAttribute('aria-controls');
+        document.querySelectorAll('.auth-panel').forEach(function (panel) {
+          if (panel.id === targetId) {
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    document.querySelectorAll('.toggle-pw-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var input = document.getElementById(btn.getAttribute('data-toggle-password'));
+        var icon = btn.querySelector('.material-symbols-outlined');
+        if (input.type === 'password') {
+          input.type = 'text';
+          icon.textContent = 'visibility_off';
+          btn.setAttribute('aria-label', 'Ocultar contraseña');
+        } else {
+          input.type = 'password';
+          icon.textContent = 'visibility';
+          btn.setAttribute('aria-label', 'Mostrar contraseña');
+        }
+      });
+    });
+
+    document.querySelectorAll('.role-card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        document.querySelectorAll('.role-card').forEach(function (c) {
+          c.setAttribute('aria-pressed', 'false');
+          c.classList.remove('border-2', 'border-light-primary', 'bg-light-primary-container');
+          c.classList.add('border', 'border-light-outline-variant', 'bg-light-surface');
+          c.querySelectorAll('[data-design-text-token], .material-symbols-outlined').forEach(function (el) {
+            el.classList.remove('text-light-on-primary-container');
+          });
+        });
+        card.setAttribute('aria-pressed', 'true');
+        card.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface');
+        card.classList.add('border-2', 'border-light-primary', 'bg-light-primary-container');
+        card.querySelectorAll('[data-design-text-token], .material-symbols-outlined').forEach(function (el) {
+          el.classList.add('text-light-on-primary-container');
+        });
+      });
+    });
+  </script>
+
+
+
+</body></html>

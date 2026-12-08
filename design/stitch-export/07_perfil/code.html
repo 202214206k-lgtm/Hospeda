@@ -1,0 +1,226 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil — Hospeda</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'coral': '#E85D4A',
+        'verde-azulado': '#2A9D8F',
+        'success': '#238479',
+        'warning': '#B36205',
+        'error': '#BA1A1A',
+        'light-primary': '#C9402E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFEDEA',
+        'light-on-primary-container': '#680100',
+        'light-secondary': '#1B7A6E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0F5F2',
+        'light-on-secondary-container': '#003731',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1F2933',
+        'light-surface-container-low': '#F8F9FA',
+        'light-surface-container': '#F1F3F5',
+        'light-surface-container-high': '#E5E7EB',
+        'light-on-surface-variant': '#4B5563',
+        'light-outline': '#9CA3AF',
+        'light-outline-variant': '#E5E7EB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="w-full max-w-[430px] mx-auto min-h-[884px] bg-light-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Cabecera de perfil -->
+    <header class="px-page-margin pt-xl pb-lg flex flex-col gap-xl">
+      <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+        Perfil
+      </h1>
+
+      <div class="flex items-center gap-lg">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBBGJZy-uDicRukJrMgAia_2x_7S7Xw95_aZQKrj7O-ZPDU-Yni1900Czggd3h2Mo0y96F2yrvnrsIhwKIMr8eNYiOHLPdzYLq0HQ06Bb229-RqtQrcuOVsJxDWoy2fd57_10De5lYOT6i3GsWLlBs59Go0U5trXurYzeztVyxbFcKjXrNx2TvDf8E8-YS9CGzn7PjA7i5U0X5zOTOOFyTkqehPVsvbT-eI1PrUTg1xL2hgGT0" alt="Sofía Mendoza" class="w-16 h-16 rounded-full object-cover shrink-0 border border-light-outline-variant shadow-sm">
+        <div class="flex flex-col gap-xs min-w-0">
+          <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">
+            Sofía Mendoza
+          </h2>
+          <a href="#ver-perfil" class="self-start font-label text-label-md text-light-primary underline underline-offset-4 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm" data-design-text-token="label-md">
+            Ver perfil
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="flex-1 px-page-margin flex flex-col gap-2xl">
+
+      <!-- Tarjeta destacada: Cambiar a modo anfitrión -->
+      <a href="#modo-anfitrion" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-full rounded-lg bg-light-surface p-xl shadow-md border border-light-outline-variant flex items-center justify-between gap-lg hover:bg-light-surface-container-low active:scale-[0.99] transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <div class="flex flex-col gap-xs">
+          <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">
+            Cambiar a modo anfitrión
+          </span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            Publica tu espacio y recibe huéspedes
+          </span>
+        </div>
+
+        <span class="inline-flex items-center justify-center w-12 h-12 shrink-0 rounded-md bg-light-secondary-container text-light-on-secondary-container" aria-hidden="true">
+          <span class="material-symbols-outlined text-[26px]" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+        </span>
+      </a>
+
+      <!-- Lista de opciones -->
+      <section aria-label="Opciones de cuenta" class="flex flex-col">
+        <a href="#informacion-personal" class="flex items-center justify-between gap-md min-h-[56px] py-md border-b border-light-outline-variant hover:bg-light-surface-container-low rounded-sm px-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="flex items-center gap-lg">
+            <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant" aria-hidden="true">person_outline</span>
+            <span class="font-body text-body-lg text-light-on-surface" data-design-text-token="body-lg">Información personal</span>
+          </span>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a href="#seguridad" class="flex items-center justify-between gap-md min-h-[56px] py-md border-b border-light-outline-variant hover:bg-light-surface-container-low rounded-sm px-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="flex items-center gap-lg">
+            <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant" aria-hidden="true">shield</span>
+            <span class="font-body text-body-lg text-light-on-surface" data-design-text-token="body-lg">Seguridad</span>
+          </span>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a href="#notificaciones" class="flex items-center justify-between gap-md min-h-[56px] py-md border-b border-light-outline-variant hover:bg-light-surface-container-low rounded-sm px-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="flex items-center gap-lg">
+            <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant" aria-hidden="true">notifications_none</span>
+            <span class="font-body text-body-lg text-light-on-surface" data-design-text-token="body-lg">Notificaciones</span>
+          </span>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a href="#ayuda" class="flex items-center justify-between gap-md min-h-[56px] py-md border-b border-light-outline-variant hover:bg-light-surface-container-low rounded-sm px-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="flex items-center gap-lg">
+            <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant" aria-hidden="true">help_outline</span>
+            <span class="font-body text-body-lg text-light-on-surface" data-design-text-token="body-lg">Ayuda</span>
+          </span>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a href="#cerrar-sesion" class="flex items-center justify-between gap-md min-h-[56px] py-md hover:bg-light-surface-container-low rounded-sm px-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="flex items-center gap-lg">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">logout</span>
+            <span class="font-label text-label-lg text-light-primary" data-design-text-token="label-lg">Cerrar sesión</span>
+          </span>
+          <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">chevron_right</span>
+        </a>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Barra de navegación inferior (pestaña Perfil activa) -->
+  <nav aria-label="Navegación principal" class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface border-t border-light-outline-variant shadow-md">
+    <div class="w-full max-w-[430px] mx-auto grid grid-cols-4 items-center min-h-[68px] px-sm">
+      <a href="#explorar" class="flex flex-col items-center justify-center gap-xs min-h-[56px] text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">search</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Explorar</span>
+      </a>
+
+      <a href="#favoritos" class="flex flex-col items-center justify-center gap-xs min-h-[56px] text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">favorite_border</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Favoritos</span>
+      </a>
+
+      <a href="#reservas" class="flex flex-col items-center justify-center gap-xs min-h-[56px] text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">calendar_today</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Reservas</span>
+      </a>
+
+      <a href="#perfil" aria-current="page" class="flex flex-col items-center justify-center gap-xs min-h-[56px] text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+        <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Perfil</span>
+      </a>
+    </div>
+  </nav>
+
+
+
+</body></html>

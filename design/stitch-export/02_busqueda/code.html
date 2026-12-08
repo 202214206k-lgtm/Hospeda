@@ -1,0 +1,400 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buscar — Hospeda</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'coral': '#E85D4A',
+        'verde-azulado': '#2A9D8F',
+        'success': '#238479',
+        'warning': '#B36205',
+        'error': '#BA1A1A',
+        'light-primary': '#C9402E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFEDEA',
+        'light-on-primary-container': '#680100',
+        'light-secondary': '#1B7A6E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0F5F2',
+        'light-on-secondary-container': '#003731',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1F2933',
+        'light-surface-container-low': '#F8F9FA',
+        'light-surface-container': '#F1F3F5',
+        'light-surface-container-high': '#E5E7EB',
+        'light-on-surface-variant': '#4B5563',
+        'light-outline': '#9CA3AF',
+        'light-outline-variant': '#E5E7EB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+
+  <div class="w-full max-w-[430px] mx-auto min-h-[884px] bg-light-surface-container-low flex flex-col pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Cabecera contextual con botón cerrar arriba a la izquierda -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-low px-page-margin pt-lg pb-md flex items-center justify-between gap-md">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Cerrar búsqueda" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant shadow-sm hover:bg-light-surface-container active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+      </button>
+
+      <h1 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">
+        Buscar alojamiento
+      </h1>
+
+      <span class="w-11 h-11" aria-hidden="true"></span>
+    </header>
+
+    <!-- Tres secciones apiladas tipo acordeón -->
+    <main class="flex-1 px-page-margin pt-sm flex flex-col gap-lg">
+
+      <!-- Acordeón 1: ¿A dónde? -->
+      <section class="rounded-lg bg-light-surface shadow-md border border-light-outline-variant overflow-hidden">
+        <button type="button" aria-expanded="true" aria-controls="panel-donde" class="accordion-trigger w-full px-xl py-lg flex items-center justify-between gap-md text-left hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">¿A dónde?</span>
+          <span class="flex items-center gap-xs">
+            <span id="summary-donde" class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Máncora, Piura</span>
+            <span class="accordion-chevron material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">expand_less</span>
+          </span>
+        </button>
+
+        <div id="panel-donde" class="accordion-panel px-xl pb-xl flex flex-col gap-lg">
+          <div class="flex items-center gap-sm w-full min-h-[52px] px-lg py-xs rounded-full bg-light-surface border border-light-outline-variant shadow-sm focus-within:ring-2 focus-within:ring-light-primary">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">search</span>
+            <input id="input-destino" type="search" value="Máncora, Piura" aria-label="¿A dónde quieres ir?" placeholder="Buscar destinos en Perú" class="w-full bg-transparent border-none focus:ring-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant p-0">
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <p class="font-label text-label-md text-light-on-surface-variant pb-xs" data-design-text-token="label-md">
+              Destinos sugeridos
+            </p>
+
+            <button type="button" data-destination="Máncora, Piura" class="dest-option w-full flex items-center gap-md p-sm rounded-md hover:bg-light-surface-container-low active:scale-[0.99] transition-transform duration-state-change ease-state-change text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="inline-flex items-center justify-center w-11 h-11 shrink-0 rounded-md bg-light-primary-container text-light-on-primary-container">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">beach_access</span>
+              </span>
+              <span class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Máncora, Piura</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Playas cálidas todo el año</span>
+              </span>
+            </button>
+
+            <button type="button" data-destination="Valle Sagrado, Cusco" class="dest-option w-full flex items-center gap-md p-sm rounded-md hover:bg-light-surface-container-low active:scale-[0.99] transition-transform duration-state-change ease-state-change text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="inline-flex items-center justify-center w-11 h-11 shrink-0 rounded-md bg-light-secondary-container text-light-on-secondary-container">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">landscape</span>
+              </span>
+              <span class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Valle Sagrado, Cusco</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Cabañas entre montañas y naturaleza</span>
+              </span>
+            </button>
+
+            <button type="button" data-destination="Barranco, Lima" class="dest-option w-full flex items-center gap-md p-sm rounded-md hover:bg-light-surface-container-low active:scale-[0.99] transition-transform duration-state-change ease-state-change text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="inline-flex items-center justify-center w-11 h-11 shrink-0 rounded-md bg-light-surface-container text-light-on-surface">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">apartment</span>
+              </span>
+              <span class="flex flex-col">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Barranco, Lima</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Arte, cafés y vista al mar</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Acordeón 2: ¿Cuándo? -->
+      <section class="rounded-lg bg-light-surface shadow-md border border-light-outline-variant overflow-hidden">
+        <button type="button" aria-expanded="true" aria-controls="panel-cuando" class="accordion-trigger w-full px-xl py-lg flex items-center justify-between gap-md text-left hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">¿Cuándo?</span>
+          <span class="flex items-center gap-xs">
+            <span id="summary-cuando" class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">15–18 nov</span>
+            <span class="accordion-chevron material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">expand_less</span>
+          </span>
+        </button>
+
+        <div id="panel-cuando" class="accordion-panel px-xl pb-xl flex flex-col gap-md">
+          <!-- Cabecera del mes -->
+          <div class="flex items-center justify-between gap-md">
+            <button type="button" aria-label="Mes anterior" class="inline-flex items-center justify-center w-10 h-10 rounded-full hover:bg-light-surface-container text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
+            </button>
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Noviembre 2026</span>
+            <button type="button" aria-label="Mes siguiente" class="inline-flex items-center justify-center w-10 h-10 rounded-full hover:bg-light-surface-container text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+
+          <!-- Días de la semana -->
+          <div class="grid grid-cols-7 text-center gap-y-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant py-xs" data-design-text-token="label-sm">Lu</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant py-xs" data-design-text-token="label-sm">Ma</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant py-xs" data-design-text-token="label-sm">Mi</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant py-xs" data-design-text-token="label-sm">Ju</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant py-xs" data-design-text-token="label-sm">Vi</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant py-xs" data-design-text-token="label-sm">Sá</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant py-xs" data-design-text-token="label-sm">Do</span>
+
+            <!-- Días del mes (Noviembre 2026 empieza en domingo) -->
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <button type="button" data-day="1" class="cal-day h-10 rounded-full font-body text-body-md text-light-on-surface hover:bg-light-surface-container tabular-nums">1</button>
+
+            <button type="button" data-day="2" class="cal-day h-10 rounded-full font-body text-body-md text-light-on-surface hover:bg-light-surface-container tabular-nums">2</button>
+            <button type="button" data-day="3" class="cal-day h-10 rounded-full font-body text-body-md text-light-on-surface hover:bg-light-surface-container tabular-nums">3</button>
+            <button type="button" data-day="4" class="cal-day h-10 rounded-full font-body text-body-md text-light-on-surface hover:bg-light-surface-container tabular-nums">4</button>
+            <button type="button" data-day="5" class="cal-day h-10 rounded-full font-body text-body-md text-light-on-surface hover:bg-light-surface-container tabular-nums">5</button>
+            <button type="button" data-day="6" class="cal-day h-10 rounded-full font-body text-body-md text-light-on-surface hover:bg-light-surface-container tabular-nums">6</button>
+            <button type="button" data-day="7" class="cal-day h-10 rounded-full font-body text-body-md text-light-on-surface hover:bg-light-surface-container tabular-nums">7</button>
+            <button type="button" data-day="8" class="cal-day h-10 rounded-full font-body text-body-md text-light-on-surface hover:bg-light-surface-container tabular-nums">8</button>
+
+            <button type="button" data-day="9" class="cal-day h-10 rounded-full font-body text-body-md text-light-on-surface hover:bg-light-surface-container tabular-nums">9</button>
+            <button type="button" data-day="10" class="cal-day h-10 rounded-full font-body text-body-md text-light-on-surface hover:bg-light-surface-container tabular-nums">10</button>
+            <button type="button" data-day="11" class="cal-day h-10 rounded-full font-body text-body-md text-light-on-surface hover:bg-light-surface-container tabular-nums">11</button>
+            <button type="button" data-day="12" class="cal-day h-10 rounded-full font-body text-body-md text-light-on-surface hover:bg-light-surface-container tabular-nums">12</button>
+            <button type="button" data-day="13" class="cal-day h-10 rounded-full font-body text-body-md text-light-on-surface hover:bg-light-surface-container tabular-nums">13</button>
+            <button type="button" data-day="14" class="cal-day h-10 rounded-full font-body text-body-md text-light-on-surface hover:bg-light-surface-container tabular-nums">14</button>
+            <button type="button" data-day="15" aria-pressed="true" class="cal-day h-10 rounded-full font-label text-label-md bg-light-primary text-light-on-primary tabular-nums">15</button>
+
+            <button type="button" data-day="16" class="cal-day h-10 rounded-full font-body text-body-md bg-light-primary-container text-light-on-primary-container tabular-nums">16</button>
+            <button type="button" data-day="17" class="cal-day h-10 rounded-full font-body text-body-md bg-light-primary-container text-light-on-primary-container tabular-nums">17</button>
+            <button type="button" data-day="18" aria-pressed="true" class="cal-day h-10 rounded-full font-label text-label-md bg-light-primary text-light-on-primary tabular-nums">18</button>
+            <button type="button" data-day="19" class="cal-day h-10 rounded-full font-body text-body-md text-light-on-surface hover:bg-light-surface-container tabular-nums">19</button>
+            <button type="button" data-day="20" class="cal-day h-10 rounded-full font-body text-body-md text-light-on-surface hover:bg-light-surface-container tabular-nums">20</button>
+            <button type="button" data-day="21" class="cal-day h-10 rounded-full font-body text-body-md text-light-on-surface hover:bg-light-surface-container tabular-nums">21</button>
+            <button type="button" data-day="22" class="cal-day h-10 rounded-full font-body text-body-md text-light-on-surface hover:bg-light-surface-container tabular-nums">22</button>
+
+            <button type="button" data-day="23" class="cal-day h-10 rounded-full font-body text-body-md text-light-on-surface hover:bg-light-surface-container tabular-nums">23</button>
+            <button type="button" data-day="24" class="cal-day h-10 rounded-full font-body text-body-md text-light-on-surface hover:bg-light-surface-container tabular-nums">24</button>
+            <button type="button" data-day="25" class="cal-day h-10 rounded-full font-body text-body-md text-light-on-surface hover:bg-light-surface-container tabular-nums">25</button>
+            <button type="button" data-day="26" class="cal-day h-10 rounded-full font-body text-body-md text-light-on-surface hover:bg-light-surface-container tabular-nums">26</button>
+            <button type="button" data-day="27" class="cal-day h-10 rounded-full font-body text-body-md text-light-on-surface hover:bg-light-surface-container tabular-nums">27</button>
+            <button type="button" data-day="28" class="cal-day h-10 rounded-full font-body text-body-md text-light-on-surface hover:bg-light-surface-container tabular-nums">28</button>
+            <button type="button" data-day="29" class="cal-day h-10 rounded-full font-body text-body-md text-light-on-surface hover:bg-light-surface-container tabular-nums">29</button>
+
+            <button type="button" data-day="30" class="cal-day h-10 rounded-full font-body text-body-md text-light-on-surface hover:bg-light-surface-container tabular-nums">30</button>
+          </div>
+
+          <div class="flex items-center justify-between gap-sm pt-xs border-t border-light-outline-variant">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Llegada: 15 nov</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Salida: 18 nov (3 noches)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Acordeón 3: ¿Quiénes? -->
+      <section class="rounded-lg bg-light-surface shadow-md border border-light-outline-variant overflow-hidden">
+        <button type="button" aria-expanded="true" aria-controls="panel-quienes" class="accordion-trigger w-full px-xl py-lg flex items-center justify-between gap-md text-left hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">¿Quiénes?</span>
+          <span class="flex items-center gap-xs">
+            <span id="summary-quienes" class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">2 huéspedes</span>
+            <span class="accordion-chevron material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">expand_less</span>
+          </span>
+        </button>
+
+        <div id="panel-quienes" class="accordion-panel px-xl pb-xl flex flex-col gap-lg">
+          <!-- Adultos -->
+          <div class="flex items-center justify-between gap-md">
+            <div class="flex flex-col">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Adultos</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">13 años o más</span>
+            </div>
+
+            <div class="flex items-center gap-md">
+              <button type="button" id="adults-minus" aria-label="Restar un adulto" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container active:scale-95 transition-transform duration-state-change ease-state-change disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">remove</span>
+              </button>
+              <span id="adults-count" class="w-6 text-center font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">2</span>
+              <button type="button" id="adults-plus" aria-label="Sumar un adulto" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="border-t border-light-outline-variant"></div>
+
+          <!-- Niños -->
+          <div class="flex items-center justify-between gap-md">
+            <div class="flex flex-col">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Niños</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">De 2 a 12 años</span>
+            </div>
+
+            <div class="flex items-center gap-md">
+              <button type="button" id="children-minus" disabled aria-label="Restar un niño" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container active:scale-95 transition-transform duration-state-change ease-state-change disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">remove</span>
+              </button>
+              <span id="children-count" class="w-6 text-center font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">0</span>
+              <button type="button" id="children-plus" aria-label="Sumar un niño" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Barra fija inferior: Borrar todo + Buscar -->
+  <footer class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface border-t border-light-outline-variant shadow-md">
+    <div class="w-full max-w-[430px] mx-auto px-page-margin py-md flex items-center justify-between gap-md">
+      <button id="btn-clear-all" type="button" class="min-h-[48px] px-sm font-label text-label-lg text-light-on-surface underline underline-offset-4 hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+        <span data-design-text-token="label-lg">Borrar todo</span>
+      </button>
+
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm min-h-[48px] px-2xl py-sm rounded-full bg-light-primary text-light-on-primary shadow-sm hover:opacity-95 active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Buscar</span>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.accordion-trigger').forEach(function (trigger) {
+      trigger.addEventListener('click', function () {
+        var expanded = trigger.getAttribute('aria-expanded') === 'true';
+        var panelId = trigger.getAttribute('aria-controls');
+        var panel = document.getElementById(panelId);
+        var chevron = trigger.querySelector('.accordion-chevron');
+        trigger.setAttribute('aria-expanded', String(!expanded));
+        if (expanded) {
+          panel.classList.add('hidden');
+          chevron.textContent = 'expand_more';
+        } else {
+          panel.classList.remove('hidden');
+          chevron.textContent = 'expand_less';
+        }
+      });
+    });
+
+    var inputDestino = document.getElementById('input-destino');
+    var summaryDonde = document.getElementById('summary-donde');
+    document.querySelectorAll('.dest-option').forEach(function (opt) {
+      opt.addEventListener('click', function () {
+        var dest = opt.getAttribute('data-destination');
+        inputDestino.value = dest;
+        summaryDonde.textContent = dest;
+      });
+    });
+    inputDestino.addEventListener('input', function () {
+      summaryDonde.textContent = inputDestino.value.trim() || 'Cualquier lugar';
+    });
+
+    var adults = 2;
+    var children = 0;
+    var adultsCount = document.getElementById('adults-count');
+    var childrenCount = document.getElementById('children-count');
+    var adultsMinus = document.getElementById('adults-minus');
+    var childrenMinus = document.getElementById('children-minus');
+    var summaryQuienes = document.getElementById('summary-quienes');
+
+    function updateGuests() {
+      adultsCount.textContent = String(adults);
+      childrenCount.textContent = String(children);
+      adultsMinus.disabled = adults <= 1;
+      childrenMinus.disabled = children <= 0;
+      var total = adults + children;
+      summaryQuienes.textContent = total + (total === 1 ? ' huésped' : ' huéspedes');
+    }
+
+    adultsMinus.addEventListener('click', function () { if (adults > 1) { adults--; updateGuests(); } });
+    document.getElementById('adults-plus').addEventListener('click', function () { adults++; updateGuests(); });
+    childrenMinus.addEventListener('click', function () { if (children > 0) { children--; updateGuests(); } });
+    document.getElementById('children-plus').addEventListener('click', function () { children++; updateGuests(); });
+
+    document.getElementById('btn-clear-all').addEventListener('click', function () {
+      inputDestino.value = '';
+      summaryDonde.textContent = 'Cualquier lugar';
+      adults = 1;
+      children = 0;
+      updateGuests();
+    });
+  </script>
+
+
+
+</body></html>

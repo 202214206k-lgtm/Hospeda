@@ -1,0 +1,365 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explorar — Hospeda</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'coral': '#E85D4A',
+        'verde-azulado': '#2A9D8F',
+        'success': '#238479',
+        'warning': '#B36205',
+        'error': '#BA1A1A',
+        'light-primary': '#C9402E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFEDEA',
+        'light-on-primary-container': '#680100',
+        'light-secondary': '#1B7A6E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0F5F2',
+        'light-on-secondary-container': '#003731',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1F2933',
+        'light-surface-container-low': '#F8F9FA',
+        'light-surface-container': '#F1F3F5',
+        'light-surface-container-high': '#E5E7EB',
+        'light-on-surface-variant': '#4B5563',
+        'light-outline': '#9CA3AF',
+        'light-outline-variant': '#E5E7EB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="w-full max-w-[430px] mx-auto min-h-[884px] bg-light-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Cabecera principal -->
+    <header class="sticky top-0 z-20 bg-light-surface px-page-margin pt-lg pb-md flex flex-col gap-lg border-b border-light-outline-variant">
+      <div class="flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary text-light-on-primary shadow-sm" aria-hidden="true">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">home_pin</span>
+          </span>
+          <span class="font-headline text-headline-md text-light-on-surface tracking-tight" data-design-text-token="headline-md">Hospeda</span>
+        </div>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-lg py-sm rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Filtros</span>
+        </button>
+      </div>
+
+      <!-- Barra de búsqueda -->
+      <button data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" type="button" aria-label="¿A dónde vas? Cualquier fecha · Huéspedes" class="flex items-center gap-md w-full min-h-[56px] px-lg py-sm rounded-full bg-light-surface border border-light-outline-variant shadow-md text-left hover:bg-light-surface-container-low active:scale-[0.99] transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-light-primary text-light-on-primary" aria-hidden="true">
+          <span class="material-symbols-outlined text-[20px]">search</span>
+        </span>
+        <span class="flex flex-col min-w-0 flex-1">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">¿A dónde vas?</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Cualquier fecha · Huéspedes</span>
+        </span>
+      </button>
+
+      <!-- Categorías horizontales -->
+      <nav aria-label="Categorías de alojamiento" class="flex items-center gap-sm overflow-x-auto no-scrollbar -mx-page-margin px-page-margin pb-xs">
+        <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="true" class="category-chip inline-flex items-center gap-xs shrink-0 min-h-[40px] px-lg py-sm rounded-full bg-light-primary-container text-light-on-primary-container border border-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">beach_access</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Playa</span>
+        </button>
+
+        <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" aria-pressed="false" class="category-chip inline-flex items-center gap-xs shrink-0 min-h-[40px] px-lg py-sm rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">landscape</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Montaña</span>
+        </button>
+
+        <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" aria-pressed="false" class="category-chip inline-flex items-center gap-xs shrink-0 min-h-[40px] px-lg py-sm rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">apartment</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Ciudad</span>
+        </button>
+
+        <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" aria-pressed="false" class="category-chip inline-flex items-center gap-xs shrink-0 min-h-[40px] px-lg py-sm rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">cabin</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Cabañas</span>
+        </button>
+
+        <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" aria-pressed="false" class="category-chip inline-flex items-center gap-xs shrink-0 min-h-[40px] px-lg py-sm rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">cottage</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Casas de campo</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="flex-1 px-page-margin pt-xl flex flex-col gap-2xl">
+      <div class="flex items-center justify-between gap-md">
+        <h1 class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">
+          Alojamientos recomendados
+        </h1>
+        <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums shrink-0" data-design-text-token="body-sm">
+          3 opciones
+        </span>
+      </div>
+
+      <!-- Lista de tarjetas de alojamiento -->
+      <section aria-label="Listado de alojamientos" class="flex flex-col gap-2xl">
+
+        <!-- Tarjeta 1: Tulum -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-lg bg-light-surface shadow-md overflow-hidden border border-light-outline-variant">
+          <div class="relative w-full aspect-[4/3] bg-light-surface-container overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB0IMVCFn0R1bKP8luuLRPraU0MwJJYftL5BtEhdzUqcunQB4RCsJ2j0VU4zFUzYiNzXHf2JkiKBwX3NbJ7KfjgWuenRYgloVQkB5d2BwzwWvqnwKuAyfn2fko3qEUwGOThJUSb7Bc6j4unpbIdPgrFNkf4PushffUqku-6dDjTagTxFFnIqvVORJ4dyn6Cuf-9390eWXOQ8rAImsMRacWF_KYUtMWoAadY1RS3gltKPY-pxl91k2NwRmNU" alt="Villa Brisa del Mar con alberca privada y palmeras en Tulum" class="w-full h-full object-cover">
+            <span class="absolute top-md left-md inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-secondary-container text-light-on-secondary-container shadow-sm">
+              <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Anfitrión verificado</span>
+            </span>
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Guardar Villa Brisa del Mar en favoritos" aria-pressed="false" class="fav-btn absolute top-md right-md inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface text-light-on-surface shadow-md hover:bg-light-surface-container-low active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">favorite_border</span>
+            </button>
+          </div>
+
+          <div class="p-lg flex flex-col gap-sm">
+            <header class="flex items-start justify-between gap-md">
+              <h2 class="font-title text-title-lg text-light-on-surface text-balance" data-design-text-token="title-lg">
+                Villa Brisa del Mar
+              </h2>
+              <div class="inline-flex items-center gap-xs shrink-0 pt-0.5">
+                <span class="material-symbols-outlined text-[18px] text-coral" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">4.9</span>
+              </div>
+            </header>
+
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Máncora, Piura · 15–18 nov
+            </p>
+
+            <div class="flex items-center justify-between gap-md pt-xs">
+              <p class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">
+                S/ 420 <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">/ noche</span>
+              </p>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center min-h-[48px] px-xl py-sm rounded-full bg-light-primary text-light-on-primary shadow-sm hover:opacity-95 active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Ver lugar</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tarjeta 2: Valle Sagrado -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-lg bg-light-surface shadow-md overflow-hidden border border-light-outline-variant">
+          <div class="relative w-full aspect-[4/3] bg-light-surface-container overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5iLyhztKtZnsYdy7s--0UELJYdmStZ5aic6totNKBZG1UJ784mtjJePDv8TAQqH7Jbc06v-S8eaBId5PkGLOkApTHVM642dMVruIys0qWFc_6bi1xgcmtru6d9nkV-QTQjLpDdxtSf_WBUjOsnqfT7sD9AeWszsNpMl2e6aCmPjY-9vkvgzPmqS71N8LRntMyxKcLlkF2p_r-IT1BtbQM2huHXPg3KGsU_RyVHt_C0oO2Q_n6vS7Q_Ai6" alt="Cabaña El Mirador rodeada de pinos al atardecer en el Valle Sagrado" class="w-full h-full object-cover">
+            <span class="absolute top-md left-md inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-secondary-container text-light-on-secondary-container shadow-sm">
+              <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Reserva inmediata</span>
+            </span>
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Guardar Cabaña El Mirador en favoritos" aria-pressed="true" class="fav-btn absolute top-md right-md inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface text-coral shadow-md hover:bg-light-surface-container-low active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+            </button>
+          </div>
+
+          <div class="p-lg flex flex-col gap-sm">
+            <header class="flex items-start justify-between gap-md">
+              <h2 class="font-title text-title-lg text-light-on-surface text-balance" data-design-text-token="title-lg">
+                Cabaña El Mirador
+              </h2>
+              <div class="inline-flex items-center gap-xs shrink-0 pt-0.5">
+                <span class="material-symbols-outlined text-[18px] text-coral" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">4.8</span>
+              </div>
+            </header>
+
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Valle Sagrado, Cusco · 22–24 nov
+            </p>
+
+            <div class="flex items-center justify-between gap-md pt-xs">
+              <p class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">
+                S/ 310 <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">/ noche</span>
+              </p>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center min-h-[48px] px-xl py-sm rounded-full bg-light-primary text-light-on-primary shadow-sm hover:opacity-95 active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Ver lugar</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tarjeta 3: Barranco -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-lg bg-light-surface shadow-md overflow-hidden border border-light-outline-variant">
+          <div class="relative w-full aspect-[4/3] bg-light-surface-container overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsCFA_zGL1keay6xXBVE_ROrhUivLZATiDDPn4wo8MAG9IHHdH9-7DCOwuEjvYktgksOjRA0VyFafVOqJ2mQQesKPzSozmvYsAQr5kHFLHlyazOMrAPnC0JY1qO6bVMbsWMI4ubL2SPNfktI68xnoWEDbi31S46OQhcJJ2cyW8lJHE8le_PWz73gSTh_Dq3uu5B40F7byO8dFITNJ-FJkBEJJQDHw7ilGsOLKFP7rxiYknwegkWK9e2Myf" alt="Loft Patio del Sol con terraza luminosa en Barranco, Lima" class="w-full h-full object-cover">
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Guardar Loft Patio del Sol en favoritos" aria-pressed="false" class="fav-btn absolute top-md right-md inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface text-light-on-surface shadow-md hover:bg-light-surface-container-low active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">favorite_border</span>
+            </button>
+          </div>
+
+          <div class="p-lg flex flex-col gap-sm">
+            <header class="flex items-start justify-between gap-md">
+              <h2 class="font-title text-title-lg text-light-on-surface text-balance" data-design-text-token="title-lg">
+                Loft Patio del Sol
+              </h2>
+              <div class="inline-flex items-center gap-xs shrink-0 pt-0.5">
+                <span class="material-symbols-outlined text-[18px] text-coral" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">4.9</span>
+              </div>
+            </header>
+
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Barranco, Lima · 5–8 dic
+            </p>
+
+            <div class="flex items-center justify-between gap-md pt-xs">
+              <p class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">
+                S/ 265 <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">/ noche</span>
+              </p>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center min-h-[48px] px-xl py-sm rounded-full bg-light-primary text-light-on-primary shadow-sm hover:opacity-95 active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Ver lugar</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+  </div>
+
+  <!-- Barra de navegación inferior -->
+  <nav aria-label="Navegación principal" class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface border-t border-light-outline-variant shadow-md">
+    <div class="w-full max-w-[430px] mx-auto grid grid-cols-4 items-center min-h-[68px] px-sm">
+      <a href="#explorar" aria-current="page" class="flex flex-col items-center justify-center gap-xs min-h-[56px] text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+        <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">search</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Explorar</span>
+      </a>
+
+      <a href="#favoritos" class="flex flex-col items-center justify-center gap-xs min-h-[56px] text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">favorite_border</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Favoritos</span>
+      </a>
+
+      <a href="#reservas" class="flex flex-col items-center justify-center gap-xs min-h-[56px] text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">calendar_today</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Reservas</span>
+      </a>
+
+      <a href="#perfil" class="flex flex-col items-center justify-center gap-xs min-h-[56px] text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">person_outline</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Perfil</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    document.querySelectorAll('.fav-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var pressed = btn.getAttribute('aria-pressed') === 'true';
+        var icon = btn.querySelector('.material-symbols-outlined');
+        btn.setAttribute('aria-pressed', String(!pressed));
+        if (!pressed) {
+          btn.classList.remove('text-light-on-surface');
+          btn.classList.add('text-coral');
+          icon.textContent = 'favorite';
+          icon.style.fontVariationSettings = "'FILL' 1";
+        } else {
+          btn.classList.remove('text-coral');
+          btn.classList.add('text-light-on-surface');
+          icon.textContent = 'favorite_border';
+          icon.style.fontVariationSettings = "'FILL' 0";
+        }
+      });
+    });
+
+    document.querySelectorAll('.category-chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        document.querySelectorAll('.category-chip').forEach(function (c) {
+          c.setAttribute('aria-pressed', 'false');
+          c.classList.remove('bg-light-primary-container', 'text-light-on-primary-container', 'border-light-primary');
+          c.classList.add('bg-light-surface', 'text-light-on-surface', 'border-light-outline-variant');
+        });
+        chip.setAttribute('aria-pressed', 'true');
+        chip.classList.remove('bg-light-surface', 'text-light-on-surface', 'border-light-outline-variant');
+        chip.classList.add('bg-light-primary-container', 'text-light-on-primary-container', 'border-light-primary');
+      });
+    });
+  </script>
+
+
+
+</body></html>

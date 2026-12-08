@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis reservas — Hospeda</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'coral': '#E85D4A',
+        'verde-azulado': '#2A9D8F',
+        'success': '#238479',
+        'warning': '#B36205',
+        'error': '#BA1A1A',
+        'light-primary': '#C9402E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFEDEA',
+        'light-on-primary-container': '#680100',
+        'light-secondary': '#1B7A6E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0F5F2',
+        'light-on-secondary-container': '#003731',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1F2933',
+        'light-surface-container-low': '#F8F9FA',
+        'light-surface-container': '#F1F3F5',
+        'light-surface-container-high': '#E5E7EB',
+        'light-on-surface-variant': '#4B5563',
+        'light-outline': '#9CA3AF',
+        'light-outline-variant': '#E5E7EB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="w-full max-w-[430px] mx-auto min-h-[884px] bg-light-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Cabecera con título y pestañas superiores -->
+    <header class="sticky top-0 z-20 bg-light-surface px-page-margin pt-xl pb-md flex flex-col gap-lg border-b border-light-outline-variant">
+      <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+        Mis reservas
+      </h1>
+
+      <div role="tablist" aria-label="Estado de reservas" class="grid grid-cols-3 gap-xs p-xs rounded-full bg-light-surface-container">
+        <button role="tab" aria-selected="true" aria-controls="panel-proximas" id="tab-proximas" type="button" class="res-tab min-h-[40px] px-sm rounded-full bg-light-surface text-light-on-surface shadow-sm font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span data-design-text-token="label-md">Próximas</span>
+        </button>
+
+        <button role="tab" aria-selected="false" aria-controls="panel-pasadas" id="tab-pasadas" type="button" class="res-tab min-h-[40px] px-sm rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span data-design-text-token="label-md">Pasadas</span>
+        </button>
+
+        <button role="tab" aria-selected="false" aria-controls="panel-canceladas" id="tab-canceladas" type="button" class="res-tab min-h-[40px] px-sm rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span data-design-text-token="label-md">Canceladas</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="flex-1 px-page-margin pt-xl flex flex-col gap-2xl">
+
+      <!-- Panel Próximas (visible) -->
+      <section id="panel-proximas" role="tabpanel" aria-labelledby="tab-proximas" class="res-panel flex flex-col gap-2xl">
+
+        <!-- Reserva 1: Confirmada -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-lg bg-light-surface shadow-md overflow-hidden border border-light-outline-variant">
+          <div class="relative w-full aspect-[4/3] bg-light-surface-container overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB0IMVCFn0R1bKP8luuLRPraU0MwJJYftL5BtEhdzUqcunQB4RCsJ2j0VU4zFUzYiNzXHf2JkiKBwX3NbJ7KfjgWuenRYgloVQkB5d2BwzwWvqnwKuAyfn2fko3qEUwGOThJUSb7Bc6j4unpbIdPgrFNkf4PushffUqku-6dDjTagTxFFnIqvVORJ4dyn6Cuf-9390eWXOQ8rAImsMRacWF_KYUtMWoAadY1RS3gltKPY-pxl91k2NwRmNU" alt="Villa Brisa del Mar en Máncora, Piura" class="w-full h-full object-cover">
+            <span class="absolute top-md left-md inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-secondary-container text-light-on-secondary-container shadow-sm">
+              <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Confirmada</span>
+            </span>
+          </div>
+
+          <div class="p-lg flex flex-col gap-md">
+            <header class="flex flex-col gap-xs">
+              <h2 class="font-title text-title-lg text-light-on-surface text-balance" data-design-text-token="title-lg">
+                Villa Brisa del Mar
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Máncora, Piura · 15–18 nov
+              </p>
+            </header>
+
+            <footer class="grid grid-cols-2 gap-md pt-xs">
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center min-h-[48px] px-lg py-sm rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Cancelar</span>
+              </button>
+
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center min-h-[48px] px-lg py-sm rounded-full bg-light-primary text-light-on-primary shadow-sm hover:opacity-95 active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Ver detalle</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Reserva 2: Pendiente -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-lg bg-light-surface shadow-md overflow-hidden border border-light-outline-variant">
+          <div class="relative w-full aspect-[4/3] bg-light-surface-container overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5iLyhztKtZnsYdy7s--0UELJYdmStZ5aic6totNKBZG1UJ784mtjJePDv8TAQqH7Jbc06v-S8eaBId5PkGLOkApTHVM642dMVruIys0qWFc_6bi1xgcmtru6d9nkV-QTQjLpDdxtSf_WBUjOsnqfT7sD9AeWszsNpMl2e6aCmPjY-9vkvgzPmqS71N8LRntMyxKcLlkF2p_r-IT1BtbQM2huHXPg3KGsU_RyVHt_C0oO2Q_n6vS7Q_Ai6" alt="Cabaña El Mirador en Valle Sagrado, Cusco" class="w-full h-full object-cover">
+            <span class="absolute top-md left-md inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-primary-container text-light-on-primary-container shadow-sm">
+              <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">schedule</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Pendiente</span>
+            </span>
+          </div>
+
+          <div class="p-lg flex flex-col gap-md">
+            <header class="flex flex-col gap-xs">
+              <h2 class="font-title text-title-lg text-light-on-surface text-balance" data-design-text-token="title-lg">
+                Cabaña El Mirador
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Valle Sagrado, Cusco · 22–24 nov
+              </p>
+            </header>
+
+            <footer class="grid grid-cols-2 gap-md pt-xs">
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center min-h-[48px] px-lg py-sm rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Cancelar</span>
+              </button>
+
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center min-h-[48px] px-lg py-sm rounded-full bg-light-primary text-light-on-primary shadow-sm hover:opacity-95 active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Ver detalle</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Panel Pasadas (oculto por defecto) -->
+      <section id="panel-pasadas" role="tabpanel" aria-labelledby="tab-pasadas" class="res-panel hidden flex flex-col gap-2xl">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-lg bg-light-surface shadow-md overflow-hidden border border-light-outline-variant">
+          <div class="relative w-full aspect-[4/3] bg-light-surface-container overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsCFA_zGL1keay6xXBVE_ROrhUivLZATiDDPn4wo8MAG9IHHdH9-7DCOwuEjvYktgksOjRA0VyFafVOqJ2mQQesKPzSozmvYsAQr5kHFLHlyazOMrAPnC0JY1qO6bVMbsWMI4ubL2SPNfktI68xnoWEDbi31S46OQhcJJ2cyW8lJHE8le_PWz73gSTh_Dq3uu5B40F7byO8dFITNJ-FJkBEJJQDHw7ilGsOLKFP7rxiYknwegkWK9e2Myf" alt="Loft Patio del Sol en Barranco, Lima" class="w-full h-full object-cover">
+            <span class="absolute top-md left-md inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-secondary-container text-light-on-secondary-container shadow-sm">
+              <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Confirmada</span>
+            </span>
+          </div>
+
+          <div class="p-lg flex flex-col gap-md">
+            <header class="flex flex-col gap-xs">
+              <h2 class="font-title text-title-lg text-light-on-surface text-balance" data-design-text-token="title-lg">
+                Loft Patio del Sol
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Barranco, Lima · 10–13 oct
+              </p>
+            </header>
+
+            <footer class="grid grid-cols-2 gap-md pt-xs">
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center min-h-[48px] px-lg py-sm rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Ver detalle</span>
+              </button>
+
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center min-h-[48px] px-lg py-sm rounded-full bg-light-primary text-light-on-primary shadow-sm hover:opacity-95 active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Dejar reseña</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+      </section>
+
+      <!-- Panel Canceladas (oculto por defecto) -->
+      <section id="panel-canceladas" role="tabpanel" aria-labelledby="tab-canceladas" class="res-panel hidden flex flex-col gap-2xl">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-lg bg-light-surface shadow-md overflow-hidden border border-light-outline-variant">
+          <div class="relative w-full aspect-[4/3] bg-light-surface-container overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsCFA_zGL1keay6xXBVE_ROrhUivLZATiDDPn4wo8MAG9IHHdH9-7DCOwuEjvYktgksOjRA0VyFafVOqJ2mQQesKPzSozmvYsAQr5kHFLHlyazOMrAPnC0JY1qO6bVMbsWMI4ubL2SPNfktI68xnoWEDbi31S46OQhcJJ2cyW8lJHE8le_PWz73gSTh_Dq3uu5B40F7byO8dFITNJ-FJkBEJJQDHw7ilGsOLKFP7rxiYknwegkWK9e2Myf" alt="Loft Patio del Sol en Barranco, Lima" class="w-full h-full object-cover">
+            <span class="absolute top-md left-md inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-surface-container text-light-on-surface-variant shadow-sm">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">cancel</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Cancelada</span>
+            </span>
+          </div>
+
+          <div class="p-lg flex flex-col gap-md">
+            <header class="flex flex-col gap-xs">
+              <h2 class="font-title text-title-lg text-light-on-surface text-balance" data-design-text-token="title-lg">
+                Loft Patio del Sol
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Barranco, Lima · 2–4 sep
+              </p>
+            </header>
+
+            <footer class="pt-xs">
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center min-h-[48px] px-lg py-sm rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Ver detalle</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Barra de navegación inferior (pestaña Reservas activa) -->
+  <nav aria-label="Navegación principal" class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface border-t border-light-outline-variant shadow-md">
+    <div class="w-full max-w-[430px] mx-auto grid grid-cols-4 items-center min-h-[68px] px-sm">
+      <a href="#explorar" class="flex flex-col items-center justify-center gap-xs min-h-[56px] text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">search</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Explorar</span>
+      </a>
+
+      <a href="#favoritos" class="flex flex-col items-center justify-center gap-xs min-h-[56px] text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">favorite_border</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Favoritos</span>
+      </a>
+
+      <a href="#reservas" aria-current="page" class="flex flex-col items-center justify-center gap-xs min-h-[56px] text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+        <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">calendar_today</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Reservas</span>
+      </a>
+
+      <a href="#perfil" class="flex flex-col items-center justify-center gap-xs min-h-[56px] text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">person_outline</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Perfil</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    document.querySelectorAll('.res-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        document.querySelectorAll('.res-tab').forEach(function (t) {
+          t.setAttribute('aria-selected', 'false');
+          t.classList.remove('bg-light-surface', 'text-light-on-surface', 'shadow-sm');
+          t.classList.add('text-light-on-surface-variant');
+        });
+        tab.setAttribute('aria-selected', 'true');
+        tab.classList.remove('text-light-on-surface-variant');
+        tab.classList.add('bg-light-surface', 'text-light-on-surface', 'shadow-sm');
+
+        var targetId = tab.getAttribute('aria-controls');
+        document.querySelectorAll('.res-panel').forEach(function (panel) {
+          if (panel.id === targetId) {
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+
+
+
+</body></html>

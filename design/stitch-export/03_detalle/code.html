@@ -1,0 +1,375 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle — Hospeda</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'coral': '#E85D4A',
+        'verde-azulado': '#2A9D8F',
+        'success': '#238479',
+        'warning': '#B36205',
+        'error': '#BA1A1A',
+        'light-primary': '#C9402E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFEDEA',
+        'light-on-primary-container': '#680100',
+        'light-secondary': '#1B7A6E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0F5F2',
+        'light-on-secondary-container': '#003731',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1F2933',
+        'light-surface-container-low': '#F8F9FA',
+        'light-surface-container': '#F1F3F5',
+        'light-surface-container-high': '#E5E7EB',
+        'light-on-surface-variant': '#4B5563',
+        'light-outline': '#9CA3AF',
+        'light-outline-variant': '#E5E7EB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="w-full max-w-[430px] mx-auto min-h-[884px] bg-light-surface flex flex-col pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Galería de fotos deslizable a pantalla completa -->
+    <div class="relative w-full aspect-[4/3] bg-light-surface-container overflow-hidden">
+      <div id="photo-gallery" class="flex w-full h-full overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrB0IMVCFn0R1bKP8luuLRPraU0MwJJYftL5BtEhdzUqcunQB4RCsJ2j0VU4zFUzYiNzXHf2JkiKBwX3NbJ7KfjgWuenRYgloVQkB5d2BwzwWvqnwKuAyfn2fko3qEUwGOThJUSb7Bc6j4unpbIdPgrFNkf4PushffUqku-6dDjTagTxFFnIqvVORJ4dyn6Cuf-9390eWXOQ8rAImsMRacWF_KYUtMWoAadY1RS3gltKPY-pxl91k2NwRmNU" alt="Vista exterior de Villa Brisa del Mar con alberca privada y terraza" class="w-full h-full shrink-0 snap-center object-cover">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAZB92_LdQE0Zjq_HGfTHMMNIKwidkU87VKMwoxCu5NDYTSw14FmEYjJvoImEtzTx8E0Ktc9cCal0p4ueE7L8BnGTPevdF27xmLAbkN5lLSzyzeCMfZR8ltZ1XJapKiwj4wSHNgk9EcbIkFfgGwYyJdRsK725TZHlMmQ0HL6SYHKO643vSPXboer0own1oBjQLplHexMd8RZ2RDOqlZMgYGoogMi7BUJ11AX4dmQHTF9k8vOslm3PhKYrw3NWvEco" alt="Sala luminosa con salida directa a la terraza" class="w-full h-full shrink-0 snap-center object-cover">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBZ7cOpIshyDPHEbteG7wUFhr4-_QMGedydYOQgDtMo5dJT5bEkFQmmNHGXTB_NKxFkawzmloHbf9-ledG3l9g7lW1xPn7F_k02STV-asEJA0UacD0jQWBzMPkUu2B1jvELdVxcPytOO-PoAL5ujR8q5LgxXckXkhp9MuKElm2rAcL4qDwUsHiRtC2pgwpcFyR6tSZu43vPWYZLj74S2arbaXAdjrZ1_qcSMjNORxqxgJzhkMYev9vC" alt="Dormitorio principal con cama king y ropa de lino" class="w-full h-full shrink-0 snap-center object-cover">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrB0IMVCFn0R1bKP8luuLRPraU0MwJJYftL5BtEhdzUqcunQB4RCsJ2j0VU4zFUzYiNzXHf2JkiKBwX3NbJ7KfjgWuenRYgloVQkB5d2BwzwWvqnwKuAyfn2fko3qEUwGOThJUSb7Bc6j4unpbIdPgrFNkf4PushffUqku-6dDjTagTxFFnIqvVORJ4dyn6Cuf-9390eWXOQ8rAImsMRacWF_KYUtMWoAadY1RS3gltKPY-pxl91k2NwRmNU" alt="Área de descanso junto a la piscina" class="w-full h-full shrink-0 snap-center object-cover">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAZB92_LdQE0Zjq_HGfTHMMNIKwidkU87VKMwoxCu5NDYTSw14FmEYjJvoImEtzTx8E0Ktc9cCal0p4ueE7L8BnGTPevdF27xmLAbkN5lLSzyzeCMfZR8ltZ1XJapKiwj4wSHNgk9EcbIkFfgGwYyJdRsK725TZHlMmQ0HL6SYHKO643vSPXboer0own1oBjQLplHexMd8RZ2RDOqlZMgYGoogMi7BUJ11AX4dmQHTF9k8vOslm3PhKYrw3NWvEco" alt="Comedor y ventanales con luz natural" class="w-full h-full shrink-0 snap-center object-cover">
+      </div>
+
+      <!-- Botones flotantes superiores -->
+      <div class="absolute top-lg left-page-margin right-page-margin flex items-center justify-between gap-md pointer-events-none">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Volver a Explorar" class="pointer-events-auto inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface text-light-on-surface shadow-md hover:bg-light-surface-container-low active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </button>
+
+        <div class="flex items-center gap-sm pointer-events-auto">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Compartir alojamiento" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface text-light-on-surface shadow-md hover:bg-light-surface-container-low active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">share</span>
+          </button>
+
+          <button id="fav-detail-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Guardar en favoritos" aria-pressed="false" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface text-light-on-surface shadow-md hover:bg-light-surface-container-low active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">favorite_border</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Indicador 1/5 -->
+      <span id="gallery-counter" class="absolute bottom-md right-page-margin px-md py-xs rounded-full bg-light-on-surface/85 text-light-surface font-label text-label-sm tabular-nums shadow-sm" data-design-text-token="label-sm">
+        1/5
+      </span>
+    </div>
+
+    <!-- Contenido principal -->
+    <main class="flex-1 px-page-margin pt-xl flex flex-col gap-2xl">
+
+      <!-- Título, ciudad, calificación y número de reseñas -->
+      <section class="flex flex-col gap-xs">
+        <h1 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+          Villa Brisa del Mar
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          Máncora, Piura
+        </p>
+        <div class="flex items-center gap-xs pt-xs">
+          <span class="material-symbols-outlined text-[18px] text-coral" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+          <span class="font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">4.9</span>
+          <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">·</span>
+          <a href="#resenas" class="font-label text-label-md text-light-on-surface underline underline-offset-4 tabular-nums" data-design-text-token="label-md">48 reseñas</a>
+        </div>
+      </section>
+
+      <div class="border-t border-light-outline-variant"></div>
+
+      <!-- Fila con foto y nombre del anfitrión -->
+      <section class="flex items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBBGJZy-uDicRukJrMgAia_2x_7S7Xw95_aZQKrj7O-ZPDU-Yni1900Czggd3h2Mo0y96F2yrvnrsIhwKIMr8eNYiOHLPdzYLq0HQ06Bb229-RqtQrcuOVsJxDWoy2fd57_10De5lYOT6i3GsWLlBs59Go0U5trXurYzeztVyxbFcKjXrNx2TvDf8E8-YS9CGzn7PjA7i5U0X5zOTOOFyTkqehPVsvbT-eI1PrUTg1xL2hgGT0" alt="Sofía Mendoza, anfitriona" class="w-12 h-12 rounded-full object-cover shrink-0 border border-light-outline-variant">
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Anfitriona: Sofía Mendoza</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Responde en menos de 1 hora</span>
+          </div>
+        </div>
+
+        <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-secondary-container text-light-on-secondary-container shrink-0">
+          <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Verificada</span>
+        </span>
+      </section>
+
+      <!-- Capacidad, habitaciones, camas y baños -->
+      <section aria-label="Distribución del alojamiento" class="grid grid-cols-2 gap-md p-lg rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">group</span>
+          <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">4 huéspedes</span>
+        </div>
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">meeting_room</span>
+          <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">2 habitaciones</span>
+        </div>
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">bed</span>
+          <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">3 camas</span>
+        </div>
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">bathtub</span>
+          <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">2 baños</span>
+        </div>
+      </section>
+
+      <!-- Descripción breve con Mostrar más -->
+      <section class="flex flex-col gap-sm">
+        <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">
+          Sobre este lugar
+        </h2>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Despierta con la brisa marina en esta villa luminosa a pasos de la playa de Máncora. Cuenta con piscina privada rodeada de palmeras, terraza techada y espacios amplios para descansar en calma.
+        </p>
+        <p id="extra-desc" class="hidden font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Ideal para familias o escapadas con amigos: incluye acceso directo al malecón, zona de parrilla y limpieza diaria opcional.
+        </p>
+        <button id="btn-show-more" type="button" class="self-start inline-flex items-center gap-xs font-label text-label-lg text-light-on-surface underline underline-offset-4 hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+          <span data-design-text-token="label-lg">Mostrar más</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+        </button>
+      </section>
+
+      <div class="border-t border-light-outline-variant"></div>
+
+      <!-- Lista de servicios con íconos -->
+      <section class="flex flex-col gap-lg">
+        <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">
+          Lo que ofrece este lugar
+        </h2>
+        <ul class="grid grid-cols-1 gap-md">
+          <li class="flex items-center gap-md">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-low text-light-on-surface shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">wifi</span>
+            </span>
+            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Wifi de alta velocidad</span>
+          </li>
+          <li class="flex items-center gap-md">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-low text-light-on-surface shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">kitchen</span>
+            </span>
+            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Cocina equipada</span>
+          </li>
+          <li class="flex items-center gap-md">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-low text-light-on-surface shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_parking</span>
+            </span>
+            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Estacionamiento gratuito</span>
+          </li>
+          <li class="flex items-center gap-md">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-low text-light-on-surface shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">water_drop</span>
+            </span>
+            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Agua caliente</span>
+          </li>
+        </ul>
+      </section>
+
+      <div class="border-t border-light-outline-variant"></div>
+
+      <!-- Sección de reseñas en tarjetas deslizables -->
+      <section id="resenas" class="flex flex-col gap-lg">
+        <div class="flex items-center justify-between gap-md">
+          <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">
+            Reseñas
+          </h2>
+          <div class="inline-flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[18px] text-coral" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            <span class="font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">4.9 · 48 reseñas</span>
+          </div>
+        </div>
+
+        <div class="flex gap-md overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-page-margin px-page-margin pb-xs">
+          <article class="w-[280px] shrink-0 snap-start rounded-lg bg-light-surface p-lg shadow-sm border border-light-outline-variant flex flex-col justify-between gap-md">
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              «La casa es tal cual las fotos, súper limpia y con una piscina deliciosa. Sofía estuvo atenta en todo momento.»
+            </p>
+            <div class="flex items-center justify-between gap-sm pt-xs border-t border-light-outline-variant">
+              <div class="flex flex-col">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Camila R.</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Octubre 2026</span>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface tabular-nums" data-design-text-token="label-sm">★ 5.0</span>
+            </div>
+          </article>
+
+          <article class="w-[280px] shrink-0 snap-start rounded-lg bg-light-surface p-lg shadow-sm border border-light-outline-variant flex flex-col justify-between gap-md">
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              «Ubicación perfecta para caminar a la playa y descansar sin ruido. El wifi funcionó excelente para trabajar.»
+            </p>
+            <div class="flex items-center justify-between gap-sm pt-xs border-t border-light-outline-variant">
+              <div class="flex flex-col">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Diego V.</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Septiembre 2026</span>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface tabular-nums" data-design-text-token="label-sm">★ 4.9</span>
+            </div>
+          </article>
+
+          <article class="w-[280px] shrink-0 snap-start rounded-lg bg-light-surface p-lg shadow-sm border border-light-outline-variant flex flex-col justify-between gap-md">
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              «Camas muy cómodas y cocina con todo lo necesario. Sin duda volveríamos en nuestras próximas vacaciones.»
+            </p>
+            <div class="flex items-center justify-between gap-sm pt-xs border-t border-light-outline-variant">
+              <div class="flex flex-col">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Valeria M.</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Agosto 2026</span>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface tabular-nums" data-design-text-token="label-sm">★ 5.0</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Barra fija inferior: precio, fechas elegidas y botón Reservar -->
+  <footer class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface border-t border-light-outline-variant shadow-md">
+    <div class="w-full max-w-[430px] mx-auto px-page-margin py-md flex items-center justify-between gap-md">
+      <div class="flex flex-col">
+        <p class="font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">
+          S/ 420 <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">/ noche</span>
+        </p>
+        <span class="font-label text-label-md text-light-on-surface-variant underline underline-offset-4 tabular-nums" data-design-text-token="label-md">
+          15–18 nov
+        </span>
+      </div>
+
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center min-h-[52px] px-2xl py-sm rounded-full bg-light-primary text-light-on-primary shadow-sm hover:opacity-95 active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Reservar</span>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    var gallery = document.getElementById('photo-gallery');
+    var counter = document.getElementById('gallery-counter');
+    gallery.addEventListener('scroll', function () {
+      var idx = Math.round(gallery.scrollLeft / gallery.clientWidth) + 1;
+      if (idx < 1) idx = 1;
+      if (idx > 5) idx = 5;
+      counter.textContent = idx + '/5';
+    });
+
+    var favBtn = document.getElementById('fav-detail-btn');
+    favBtn.addEventListener('click', function () {
+      var pressed = favBtn.getAttribute('aria-pressed') === 'true';
+      var icon = favBtn.querySelector('.material-symbols-outlined');
+      favBtn.setAttribute('aria-pressed', String(!pressed));
+      if (!pressed) {
+        favBtn.classList.remove('text-light-on-surface');
+        favBtn.classList.add('text-coral');
+        icon.textContent = 'favorite';
+        icon.style.fontVariationSettings = "'FILL' 1";
+      } else {
+        favBtn.classList.remove('text-coral');
+        favBtn.classList.add('text-light-on-surface');
+        icon.textContent = 'favorite_border';
+        icon.style.fontVariationSettings = "'FILL' 0";
+      }
+    });
+
+    var btnMore = document.getElementById('btn-show-more');
+    var extraDesc = document.getElementById('extra-desc');
+    btnMore.addEventListener('click', function () {
+      var isHidden = extraDesc.classList.contains('hidden');
+      extraDesc.classList.toggle('hidden');
+      btnMore.querySelector('[data-design-text-token]').textContent = isHidden ? 'Mostrar menos' : 'Mostrar más';
+    });
+  </script>
+
+
+
+</body></html>
